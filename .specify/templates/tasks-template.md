@@ -62,12 +62,12 @@ description: "Task list template for feature implementation"
 
 Examples of foundational tasks (adjust based on your project):
 
-- [ ] T004 Setup database schema and migrations framework
-- [ ] T005 [P] Implement authentication/authorization framework
-- [ ] T006 [P] Setup API routing and middleware structure
+- [ ] T004 Setup database schema and migrations framework using SQLModel
+- [ ] T005 [P] Implement authentication/authorization framework using Better Auth with JWT tokens
+- [ ] T006 [P] Setup API routing and middleware structure with JWT verification using shared secret
 - [ ] T007 Create base models/entities that all stories depend on
 - [ ] T008 Configure error handling and logging infrastructure
-- [ ] T009 Setup environment configuration management
+- [ ] T009 Setup environment configuration management for secrets (BETTER_AUTH_SECRET)
 
 **Checkpoint**: Foundation ready - user story implementation can now begin in parallel
 
@@ -227,16 +227,17 @@ Task: "Create [Entity2] model in src/models/[entity2].py"
 4. Add User Story 3 → Test independently → Deploy/Demo
 5. Each story adds value without breaking previous stories
 
-### Parallel Team Strategy
+### Agentic Development Strategy
 
-With multiple developers:
+With qwen implementation:
 
-1. Team completes Setup + Foundational together
+1. Complete Setup + Foundational using /sp.tasks and qwen
 2. Once Foundational is done:
-   - Developer A: User Story 1
-   - Developer B: User Story 2
-   - Developer C: User Story 3
+   - Implement User Story 1 using /sp.tasks and qwen
+   - Implement User Story 2 using /sp.tasks and qwen
+   - Implement User Story 3 using /sp.tasks and qwen
 3. Stories complete and integrate independently
+4. All implementation follows Spec → Plan → Tasks → Implementation loop
 
 ---
 

@@ -84,16 +84,16 @@
 
 ### Functional Requirements
 
-- **FR-001**: System MUST [specific capability, e.g., "allow users to create accounts"]
-- **FR-002**: System MUST [specific capability, e.g., "validate email addresses"]  
-- **FR-003**: Users MUST be able to [key interaction, e.g., "reset their password"]
-- **FR-004**: System MUST [data requirement, e.g., "persist user preferences"]
-- **FR-005**: System MUST [behavior, e.g., "log all security events"]
+- **FR-001**: System MUST follow the given specification exactly
+- **FR-002**: System MUST implement authentication using Better Auth with JWT tokens
+- **FR-003**: System MUST ensure all API requests are authenticated and user-scoped
+- **FR-004**: System MUST verify JWTs independently using shared secret on the backend
+- **FR-005**: System MUST enforce that each user may only access their own tasks
+- **FR-006**: System MUST use environment variables for secrets (BETTER_AUTH_SECRET)
 
 *Example of marking unclear requirements:*
 
-- **FR-006**: System MUST authenticate users via [NEEDS CLARIFICATION: auth method not specified - email/password, SSO, OAuth?]
-- **FR-007**: System MUST retain user data for [NEEDS CLARIFICATION: retention period not specified]
+- **FR-007**: System MUST [specific capability] - [NEEDS CLARIFICATION: detail not specified]
 
 ### Key Entities *(include if feature involves data)*
 

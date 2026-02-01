@@ -1,55 +1,47 @@
-# [PROJECT_NAME] Constitution
-<!-- Example: Spec Constitution, TaskFlow Constitution, etc. -->
+<!-- SYNC IMPACT REPORT
+Version change: N/A -> 1.0.0
+Modified principles: N/A (new constitution)
+Added sections: All sections (new constitution)
+Removed sections: N/A
+Templates requiring updates: 
+- .specify/templates/plan-template.md ✅ updated
+- .specify/templates/spec-template.md ✅ updated  
+- .specify/templates/tasks-template.md ✅ updated
+- README.md ⚠ pending (file not found)
+Follow-up TODOs: None
+-->
+
+# Phase II Todo Full-Stack Web Application Constitution
 
 ## Core Principles
 
-### [PRINCIPLE_1_NAME]
-<!-- Example: I. Library-First -->
-[PRINCIPLE_1_DESCRIPTION]
-<!-- Example: Every feature starts as a standalone library; Libraries must be self-contained, independently testable, documented; Clear purpose required - no organizational-only libraries -->
+### Correctness of functionality across frontend and backend
+All features must strictly follow the given specification; All functionality must work as defined in the requirements; Backend and frontend must integrate seamlessly
 
-### [PRINCIPLE_2_NAME]
-<!-- Example: II. CLI Interface -->
-[PRINCIPLE_2_DESCRIPTION]
-<!-- Example: Every library exposes functionality via CLI; Text in/out protocol: stdin/args → stdout, errors → stderr; Support JSON + human-readable formats -->
+### Security-first authentication and authorization
+Authentication must use Better Auth with JWT tokens; All API requests must be authenticated and user-scoped; Backend must verify JWTs independently using shared secret; All endpoints require a valid JWT token; Requests without or with invalid token return 401 Unauthorized; Task ownership must be enforced on every CRUD operation; JWT expiry must be respected; No sensitive data exposed to frontend
 
-### [PRINCIPLE_3_NAME]
-<!-- Example: III. Test-First (NON-NEGOTIABLE) -->
-[PRINCIPLE_3_DESCRIPTION]
-<!-- Example: TDD mandatory: Tests written → User approved → Tests fail → Then implement; Red-Green-Refactor cycle strictly enforced -->
+### Clear separation of concerns (frontend, backend, auth)
+Frontend (Next.js 16+ App Router) handles UI and user interactions; Backend (Python FastAPI) manages business logic and data processing; Authentication (Better Auth) handles user sessions and token management; Each layer must maintain distinct responsibilities
 
-### [PRINCIPLE_4_NAME]
-<!-- Example: IV. Integration Testing -->
-[PRINCIPLE_4_DESCRIPTION]
-<!-- Example: Focus areas requiring integration tests: New library contract tests, Contract changes, Inter-service communication, Shared schemas -->
+### Reproducibility through spec-driven and prompt-driven workflow
+No manual coding; all implementation via qwen using plans and tasks; Code and architecture decisions must be explainable and traceable; Spec → Plan → Tasks → Implementation loop is fully traceable
 
-### [PRINCIPLE_5_NAME]
-<!-- Example: V. Observability, VI. Versioning & Breaking Changes, VII. Simplicity -->
-[PRINCIPLE_5_DESCRIPTION]
-<!-- Example: Text I/O ensures debuggability; Structured logging required; Or: MAJOR.MINOR.BUILD format; Or: Start simple, YAGNI principles -->
+### Clarity for reviewers with computer science / software engineering background
+Code must be well-structured and follow established patterns; Documentation and comments should clarify complex logic; Architecture decisions must be justified and recorded
 
-### [PRINCIPLE_6_NAME]
+### Technology stack adherence
+Tech stack is fixed: Frontend: Next.js 16+ (App Router), Backend: Python FastAPI, ORM: SQLModel, Database: Neon Serverless PostgreSQL, Authentication: Better Auth + JWT; REST API endpoints must match the defined routes; Each user may only access their own tasks; Environment variables must be used for secrets (BETTER_AUTH_SECRET)
 
+## Additional Constraints
 
-[PRINCIPLE__DESCRIPTION]
+All features must strictly follow the given specification; Authentication must use Better Auth with JWT tokens; All API requests must be authenticated and user-scoped; Backend must verify JWTs independently using shared secret; No manual coding; all implementation via qwen using plans and tasks; Code and architecture decisions must be explainable and traceable
 
-## [SECTION_2_NAME]
-<!-- Example: Additional Constraints, Security Requirements, Performance Standards, etc. -->
+## Development Workflow
 
-[SECTION_2_CONTENT]
-<!-- Example: Technology stack requirements, compliance standards, deployment policies, etc. -->
-
-## [SECTION_3_NAME]
-<!-- Example: Development Workflow, Review Process, Quality Gates, etc. -->
-
-[SECTION_3_CONTENT]
-<!-- Example: Code review requirements, testing gates, deployment approval process, etc. -->
+Spec → Plan → Tasks → Implementation loop is fully traceable; All implementation must follow Agentic Dev Stack workflow; Code reviews must verify compliance with all principles
 
 ## Governance
-<!-- Example: Constitution supersedes all other practices; Amendments require documentation, approval, migration plan -->
+Constitution supersedes all other practices; Amendments require documentation and approval; All PRs/reviews must verify compliance; Version: 1.0.0; Ratified: 2026-01-09; Last Amended: 2026-01-09
 
-[GOVERNANCE_RULES]
-<!-- Example: All PRs/reviews must verify compliance; Complexity must be justified; Use [GUIDANCE_FILE] for runtime development guidance -->
-
-**Version**: [CONSTITUTION_VERSION] | **Ratified**: [RATIFICATION_DATE] | **Last Amended**: [LAST_AMENDED_DATE]
-<!-- Example: Version: 2.1.1 | Ratified: 2025-06-13 | Last Amended: 2025-07-16 -->
+**Version**: 1.0.0 | **Ratified**: 2026-01-09 | **Last Amended**: 2026-01-09

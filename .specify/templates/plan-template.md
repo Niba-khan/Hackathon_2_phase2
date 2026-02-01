@@ -31,7 +31,15 @@
 
 *GATE: Must pass before Phase 0 research. Re-check after Phase 1 design.*
 
-[Gates determined based on constitution file]
+- All features must strictly follow the given specification
+- Authentication must use Better Auth with JWT tokens
+- All API requests must be authenticated and user-scoped
+- Backend must verify JWTs independently using shared secret
+- No manual coding; all implementation via qwen using plans and tasks
+- Code and architecture decisions must be explainable and traceable
+- Tech stack is fixed: Frontend: Next.js 16+ (App Router), Backend: Python FastAPI, ORM: SQLModel, Database: Neon Serverless PostgreSQL, Authentication: Better Auth + JWT
+- Each user may only access their own tasks
+- Environment variables must be used for secrets (BETTER_AUTH_SECRET)
 
 ## Project Structure
 
